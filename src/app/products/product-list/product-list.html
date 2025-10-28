@@ -1,0 +1,23 @@
+<div class="product-container">
+  <h2>Product List</h2>
+  <button (click)="onAddNew()">Add Product</button>
+
+  <ul>
+    <li *ngFor="let p of products">
+      <strong>{{ p.name }}</strong> - ₹{{ p.price }} <br />
+      <small>{{ p.description }}</small>
+      <div>
+        <button (click)="onEdit(p)">Edit</button>
+        <button (click)="onDelete(p.id!)">Delete</button>
+      </div>
+    </li>
+  </ul>
+
+  <div *ngIf="showForm">
+    <app-product-form
+      [product]="selectedProduct"
+      (formSubmit)="onFormSubmit($event)"
+      (cancel)="onCancelForm()"
+    ></app-product-form>
+  </div>
+</div>

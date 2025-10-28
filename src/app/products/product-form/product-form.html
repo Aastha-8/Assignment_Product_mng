@@ -1,0 +1,19 @@
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+  <label>
+    Name:
+    <input formControlName="name" placeholder="Enter name" />
+  </label>
+
+  <label>
+    Price:
+    <input type="number" formControlName="price" placeholder="Enter price" />
+  </label>
+
+  <label>
+    Description:
+    <textarea formControlName="description" placeholder="Enter description"></textarea>
+  </label>
+
+  <button type="submit">{{ product ? 'Update' : 'Add' }} Product</button>
+  <button type="button" (click)="onCancel()">Cancel</button>
+</form>
